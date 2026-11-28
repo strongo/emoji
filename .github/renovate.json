@@ -1,7 +1,5 @@
 {
-  "extends": [
-    "config:base"
-  ],
+  "extends": ["github>strongo/renovate-config"],
   "packageRules": [
     {
       "matchUpdateTypes": [
