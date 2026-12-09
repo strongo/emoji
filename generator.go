@@ -1,7 +1,8 @@
 package main
 
 import (
-	"encoding/json"
+	jsonv1 "encoding/json"
+	"encoding/json/v2"
 	"fmt"
 	"io"
 	"log"
@@ -55,7 +56,7 @@ func getGemoji(url string) (gs []GemojiEmoji, err error) {
 		return nil, err
 	}
 
-	if err = json.Unmarshal(emojiFile, &gs); err != nil {
+	if err = json.Unmarshal(emojiFile, &gs, jsonv1.DefaultOptionsV1()); err != nil {
 		return nil, err
 	}
 	return
